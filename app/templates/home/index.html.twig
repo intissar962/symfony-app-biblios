@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Biblios{% endblock %}
+
+{% block body %}
+    <!-- Hero Header -->
+    <header class="bg-primary bg-gradient text-white py-5">
+        <div class="container text-center py-5">
+            <h1 class="fw-bolder mb-3">Biblios</h1>
+            <p class="lead mb-4">Online catalog of the Trifouillis-les-Oies library</p>
+            <a class="btn btn-lg btn-light" href="{{ path('app_admin_book_index') }}">Browse the catalog</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center gx-4">
+                <div class="col-lg-8 text-center">
+                    <h2 class="fw-bold mb-4">What is Biblios?</h2>
+                    <p class="lead mb-4">
+                        Biblios is the official platform for browsing the Trifouillis-les-Oies library catalog. Explore our collection with advanced search, check book availability in real time, and make reservations easily. Biblios is committed to facilitating access to culture and promoting the richness of our literary heritage.
+                    </p>
+                    <h5 class="fw-bold mb-3">Key Features:</h5>
+                    <div class="row row-cols-1 row-cols-md-2 g-3 justify-content-center">
+                        <div class="col">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold">Advanced Book Search</h6>
+                                    <p class="card-text">Find books quickly using filters by author, genre, or title.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold">Real-time Availability</h6>
+                                    <p class="card-text">Check if a book is available, borrowed, or temporarily unavailable.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold">Detailed Book Information</h6>
+                                    <p class="card-text">View comprehensive details about each book, including authors, editors, and publication dates.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold">Easy Reservations</h6>
+                                    <p class="card-text">Reserve your desired books effortlessly and track your reservations online.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

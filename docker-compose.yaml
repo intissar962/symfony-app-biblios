@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  php:
+    build: .
+    container_name: symfony-php
+    working_dir: /var/www/html
+    volumes:
+      - ./app:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=mysql://symfony:symfony@db:3306/symfony
+
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: symfony-nginx
+    ports:
+      - "8080:81"
+    volumes:
+      - ./app:/var/www/html
+      - ./nginx/conf.d:/etc/nginx/conf.d
+    depends_on:
+      - php
+
+  db:
+    image: mysql:8.0
+    container_name: symfony-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: symfony
+      MYSQL_USER: symfony
+      MYSQL_PASSWORD: symfony
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

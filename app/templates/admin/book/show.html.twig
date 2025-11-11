@@ -1,0 +1,118 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Book Details{% endblock %}
+{% set page_title = book is null ? 'Unknown Book' : book.title %}
+
+{% block body %}
+    <section class="py-5 mt-4">
+        <div class="container px-4 px-lg-5 my-5">
+            {% if book %}
+                <div class="row gx-4 gx-lg-5 align-items-center">
+                    <div class="col-md-5 text-center">
+                        <img
+                                class="img-fluid rounded shadow-sm"
+                                src="{{ book.cover }}"
+                                alt="Cover of {{ book.title }}"
+                                onerror="this.src='https://via.placeholder.com/400x550.png?text=No+Image';"
+                        />
+                    </div>
+
+                    <div class="col-md-7 mt-4 mt-md-0">
+                        <div class="text-muted small mb-2">ISBN: {{ book.isbn }}</div>
+
+                        <h1 class="display-6 fw-bold mb-3">{{ page_title }}</h1>
+
+                        <ul class="list-unstyled mb-4">
+                            <li><strong>Author(s):</strong> {{ book.authors|map(a => a.name)|join(', ') }}</li>
+                            <li><strong>Editor:</strong> {{ book.editor.name }}</li>
+                            <li>
+                                <strong>Pages:</strong>
+                                {{ book.pageNumber ?? 'N/A' }}
+                                {% if book.pageNumber is not null %} pages{% endif %}
+                            </li>
+                            <li><strong>Published on:</strong> {{ book.editedAt|date('M d, Y') }}</li>
+                            <li><strong>Status:</strong> {{ book.status.getLabel() }}</li>
+                        </ul>
+
+                        {% if book.plot %}
+                            <p class="lead text-muted mb-4">{{ book.plot }}</p>
+                        {% endif %}
+
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a href="{{ path('app_admin_book_index') }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-1"></i> Back to list
+                            </a>
+
+                            {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                                <a href="{{ path('app_admin_book_edit', { id: book.id }) }}" class="btn btn-primary">
+                                    <i class="bi bi-pencil me-1"></i> Edit Book
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <h3 class="fw-bold mb-3">Book Not Found</h3>
+                    <p class="text-muted mb-4">The book you are looking for does not exist or has been removed.</p>
+                    <a href="{{ path('app_admin_book_index') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back to list
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <div class="container mb-5">
+
+        <!-- Comments Section -->
+        <div class="mt-5">
+            <h3 class="mb-3">Comments</h3>
+
+            {% if approved_comments|length > 0 %}
+                <ul class="list-group mb-4">
+                    {% for comment in approved_comments %}
+                        <li class="list-group-item">
+                            <strong>{{ comment.name }}</strong>
+                            <p class="mb-1">{{ comment.content }}</p>
+                            <small class="text-muted">{{ comment.createdAt|date('d M Y H:i') }}</small>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No comments yet. Be the first!</p>
+            {% endif %}
+        </div>
+
+        <!-- Leave a Comment Accordion -->
+        <div class="accordion" id="commentAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingComment">
+                    <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapseComment"
+                            aria-expanded="false"
+                            aria-controls="collapseComment">
+                        Leave a Comment
+                    </button>
+                </h2>
+
+                <div id="collapseComment" class="accordion-collapse collapse"
+                     aria-labelledby="headingComment"
+                     data-bs-parent="#commentAccordion">
+                    <div class="accordion-body">
+
+                        {{ form_start(comment_form) }}
+                        {{ form_row(comment_form) }}
+
+                        <button type="submit" class="btn btn-primary mt-2">Submit</button>
+                        {{ form_end(comment_form) }}
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+{% endblock %}

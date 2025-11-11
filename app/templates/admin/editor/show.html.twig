@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Editor Details{% endblock %}
+
+{% block body %}
+    <section class="py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            {% if editor is not null %}
+                <div class="row gx-4 gx-lg-5">
+                    <div class="col-md-8 mx-auto">
+                        <div class="card shadow-sm border-0 rounded-3">
+                            <div class="card-body">
+                                <div class="small text-muted mb-2">Editor ID: {{ editor.id }}</div>
+                                <h1 class="display-6 fw-bold mb-4">{{ editor.name }}</h1>
+                                <div class="mt-4 d-flex gap-2">
+                                    <a href="{{ path('app_admin_editor_edit', { id: editor.id }) }}" class="btn btn-outline-dark">Edit</a>
+                                    <a href="{{ path('app_admin_editor_index') }}" class="btn btn-primary">Back to list</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-warning text-center mt-5">Editor not found.</div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

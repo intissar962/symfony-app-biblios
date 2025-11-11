@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Author Details{% endblock %}
+
+{% block body %}
+    <section class="py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            {% if author is not null %}
+                <div class="row gx-4 gx-lg-5">
+                    <div class="col-md-8 mx-auto">
+                        <div class="card shadow-sm border-0 rounded-3">
+                            <div class="card-body">
+                                <div class="small text-muted mb-2">Author ID: {{ author.id }}</div>
+                                <h1 class="display-6 fw-bold mb-4">{{ author.name }}</h1>
+
+                                <ul class="list-unstyled fs-5">
+                                    <li><strong>Date of birth:</strong> {{ author.dateOfBirth|date('d M Y') }}</li>
+                                    <li><strong>Date of death:</strong> {{ author.dateOfDeath ? author.dateOfDeath|date('d M Y') : 'Still alive' }}</li>
+                                    <li><strong>Nationality:</strong> {{ author.nationality|country_name }}</li>
+                                </ul>
+
+                                {% if author.books is defined and author.books|length > 0 %}
+                                    <div class="mt-4">
+                                        <h5 class="fw-bold">Books by this author:</h5>
+                                        <ul class="list-group list-group-flush">
+                                            {% for book in author.books %}
+                                                <li class="list-group-item">
+                                                    <a href="{{ path('app_admin_book_show', {id: book.id}) }}" class="text-decoration-none">
+                                                        {{ book.title }}
+                                                    </a>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                {% endif %}
+
+                                <div class="mt-4 d-flex gap-2">
+                                    <a href="{{ path('app_admin_author_edit', { id: author.id }) }}" class="btn btn-outline-dark">Edit</a>
+                                    <a href="{{ path('app_admin_author_index') }}" class="btn btn-primary">Back to list</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-warning text-center mt-5">Author not found.</div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

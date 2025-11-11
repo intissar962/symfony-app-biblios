@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Editor List{% endblock %}
+
+{% block body %}
+    <section class="py-5 mt-4">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Editor List</h2>
+                <a href="{{ path('app_admin_editor_new') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-1"></i> Add New Editor
+                </a>
+            </div>
+
+            {% if editors|length > 0 %}
+                <div class="table-responsive shadow-sm rounded">
+                    <table class="table table-hover align-middle mb-4">
+                        <thead class="table-light">
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col" class="text-center" style="width: 160px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for editor in editors %}
+                            <tr>
+                                <th scope="row">{{ editor.id }}</th>
+                                <td>{{ editor.name }}</td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a class="btn btn-outline-primary btn-sm" href="{{ path('app_admin_editor_show', {id: editor.id }) }}">View</a>
+                                        <a class="btn btn-outline-primary btn-sm" href="{{ path('app_admin_editor_edit', {id: editor.id }) }}">Edit</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    No editors found.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-center mt-4">
+                    {{ pagerfanta(editors) }}
+                </div>
+            {% else %}
+                <div class="alert alert-warning text-center mt-4" role="alert">
+                    No editors found.
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

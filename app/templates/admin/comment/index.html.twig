@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Comment List{% endblock %}
+
+{% block body %}
+    <section class="py-5 mt-4">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Comment List</h2>
+            </div>
+
+            {% if comments|length > 0 %}
+                <div class="table-responsive shadow-sm rounded">
+                    <table class="table table-hover align-middle mb-4">
+                        <thead class="table-light">
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Book ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Created at</th>
+                            <th scope="col">Published at</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Content</th>
+                            <th scope="col" class="text-center" style="width: 160px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for comment in comments %}
+                            <tr>
+                                <th scope="row">{{ comment.id }}</th>
+                                <td>
+                                    <a class="btn btn-outline-primary btn-sm"
+                                       href="{{ path('app_admin_book_show', {id: comment.getBook.getId()}) }}">
+                                        {{ comment.getBook.getTitle() }}
+                                    </a>
+                                </td>
+                                <td>{{ comment.name }}</td>
+                                <td>{{ comment.email }}</td>
+                                <td>{{ comment.createdAt|date('M d, Y') }}</td>
+                                <td> {{ comment.publishedAt ? comment.publishedAt|date('d M Y') : '-' }}</td>
+                                <td>{{ comment.status.getLabel() }}</td>
+                                <td>{{ comment.content }}</td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <form action="{{ path('app_admin_comment_approve', {id: comment.id}) }}" method="post" style="display:inline;">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('approve' ~ comment.id) }}">
+                                            <button class="btn btn-success btn-sm" type="submit">Approve</button>
+                                        </form>
+
+                                        <form action="{{ path('app_admin_comment_reject', {id: comment.id}) }}" method="post" style="display:inline;">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('reject' ~ comment.id) }}">
+                                            <button class="btn btn-danger btn-sm" type="submit">Reject</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    No comments found.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-center mt-4">
+                    {{ pagerfanta(comments) }}
+                </div>
+            {% else %}
+                <div class="alert alert-warning text-center mt-4" role="alert">
+                    No comments found.
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}
