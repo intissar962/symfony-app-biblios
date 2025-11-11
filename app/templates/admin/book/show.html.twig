@@ -23,6 +23,12 @@
                         <h1 class="display-6 fw-bold mb-3">{{ page_title }}</h1>
 
                         <ul class="list-unstyled mb-4">
+                            <li>
+                                <strong>Categories:</strong>
+                                {% for category in categories %}
+                                    <a href="{{ path('app_admin_category_show', {id: category.id}) }}">{{ category.name }}</a>{% if not loop.last %}, {% endif %}
+                                {% endfor %}
+                            </li>
                             <li><strong>Author(s):</strong> {{ book.authors|map(a => a.name)|join(', ') }}</li>
                             <li><strong>Editor:</strong> {{ book.editor.name }}</li>
                             <li>

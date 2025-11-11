@@ -65,4 +65,16 @@ class BookRepository extends ServiceEntityRepository
         return $qb;
     }
 
+    public function findByCategories(array $categoryIds): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('b')
+            ->leftJoin('b.categories', 'c');
+
+        if (!empty($categoryIds)) {
+            $qb->andWhere('c.id IN (:categoryIds)')
+                ->setParameter('categoryIds', $categoryIds);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 }

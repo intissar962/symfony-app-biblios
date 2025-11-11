@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Book;
+use App\Entity\Category;
 use App\Entity\Comment;
 use App\Enum\CommentStatus;
 use App\Form\BookType;
@@ -77,6 +78,7 @@ final class BookController extends AbstractController
         $approvedComments = $book->getComments()->filter(function (Comment $comment) {
             return $comment->getStatus() === CommentStatus::Approved;
         });
+        $categories = $book->getCategories();
 
         $form = $this->createForm(CommentType::class, $comment, ['method' => 'GET', 'user' => $user]);
         $form->handleRequest($request);
@@ -97,7 +99,8 @@ final class BookController extends AbstractController
         return $this->render('admin/book/show.html.twig', [
             'book' => $book,
             'comment_form' => $form->createView(),
-            'approved_comments' => $approvedComments
+            'approved_comments' => $approvedComments,
+            'categories' => $categories
         ]);
 
     }
